@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-[#fcfbff] text-slate-900 antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-image:
+      radial-gradient(circle at top left, rgba(130, 91, 255, 0.08), transparent 24%),
+      radial-gradient(circle at top right, rgba(255, 200, 82, 0.08), transparent 20%);
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .card-glow {
+    box-shadow:
+      0 24px 70px rgba(31, 23, 73, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(rgba(124, 92, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 92, 255, 0.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .soft-ring {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.6);
+  }
+
+  .underline-yellow {
+    @apply relative inline-block;
+  }
+
+  .underline-yellow::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-2 w-full rounded-full bg-[#ffcb45] -z-10 opacity-70;
+  }
+}
